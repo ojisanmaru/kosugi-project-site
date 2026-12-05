@@ -1,0 +1,156 @@
+/*
+VOICE: にぎやかで やさしい、地域の あそびば。
+IDEA: 8bit携帯ゲーム機の フィールドマップ。サイト そのものが ちいさな まち。
+PICTURE: 歩ける オーバーワールド（canvas）。中心に 濃すぎタウン、四隅に 4つの いりぐち。
+COLOUR and TYPE: インク #22303c / クリーム #f6e9c9 / 赤 #e0533d。DotGothic16 + Press Start 2P。
+LAYOUT: ナビ → みじかい見出し → マップ（主役）→ つぎのクエスト → 地図なしの一覧 → フッター。
+*/
+:root{
+  color-scheme:light;
+  --ink:#22303c; --cream:#f6e9c9; --paper:#fdf6e3; --red:#e0533d; --blue:#3b6ea5;
+  --grass:#cfe3c4; --grass2:#c3d9b6; --bg:#eef2e3; --muted:#4a5a4a; --on-red:#fdf6e3;
+  --px:'Press Start 2P','DotGothic16',monospace;
+  --dot:'DotGothic16','Hiragino Sans','Noto Sans JP',sans-serif;
+  --plain:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif;
+}
+body[data-pal=gb]{--ink:#0f380f;--cream:#9bbc0f;--paper:#c4d88a;--red:#306230;--blue:#306230;--grass:#8bac0f;--grass2:#7f9f0d;--bg:#b3c96b;--muted:#0f380f;--on-red:#c4d88a}
+body[data-pal=sepia]{--ink:#2b1d14;--cream:#f3e2bf;--paper:#f8ecd2;--red:#8a4b2a;--blue:#6b4a2e;--grass:#e2c99b;--grass2:#d6bb8a;--bg:#efe0c0;--muted:#5a412c;--on-red:#f8ecd2}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--dot);overflow-x:clip}
+a{color:inherit}
+img,canvas{display:block}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+.px{font-family:var(--px);letter-spacing:.02em}
+
+/* ボタン・枠 */
+.box{background:var(--paper);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;
+  background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+  font:15px/1.3 var(--dot);text-decoration:none;cursor:pointer}
+.btn:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn-red{background:var(--red);color:var(--on-red)}
+
+/* ナビ */
+.nav{background:var(--ink);color:var(--cream);display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px max(4vw,16px)}
+.brand{font:13px/1.6 var(--px);color:var(--cream);text-decoration:none;margin-right:auto}
+.nav nav{display:flex;flex-wrap:wrap;gap:10px}
+.nav .btn{min-height:40px;font-size:14px;padding:4px 12px;box-shadow:3px 3px 0 #000}
+
+/* 見出し */
+.intro{text-align:center;padding-bottom:16px;background:repeating-linear-gradient(0deg,var(--grass) 0 4px,var(--grass2) 4px 8px)}
+.tag{display:inline-block;margin:0;font:11px/1.6 var(--px);background:var(--cream);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:4px 12px}
+.intro h1{font:clamp(22px,4vw,36px)/1.5 var(--px);margin:16px 0 8px;text-wrap:balance}
+.lead{margin:0 auto;max-width:40em;font-size:clamp(15px,1.8vw,18px);color:var(--muted)}
+
+/* マップ */
+.world{padding-top:20px;background:repeating-linear-gradient(0deg,var(--grass) 0 4px,var(--grass2) 4px 8px)}
+.stage{position:relative;max-width:960px;margin:0 auto}
+.game{position:relative;width:100%;aspect-ratio:3/2;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:var(--ink);outline:none;touch-action:manipulation}
+.game:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.game canvas{width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer}
+.labels{position:absolute;inset:0;pointer-events:none}
+.label{position:absolute;transform:translateX(-50%);pointer-events:auto;white-space:nowrap;
+  font:clamp(10px,1.5vw,14px)/1.3 var(--dot);background:var(--paper);color:var(--ink);border:2px solid var(--ink);
+  box-shadow:2px 2px 0 var(--ink);padding:2px 8px;cursor:pointer}
+.label:hover,.label:focus-visible{background:var(--red);color:var(--on-red)}
+.label.main{font-size:clamp(11px,1.7vw,16px);padding:3px 10px}
+.label .ls{display:none}
+
+.dialog{position:absolute;left:3%;right:3%;bottom:3%;background:var(--paper);color:var(--ink);
+  border:4px solid var(--ink);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--ink),4px 4px 0 var(--ink);
+  padding:clamp(10px,2vw,20px) clamp(14px,2.6vw,28px);font:clamp(15px,2.1vw,21px)/1.7 var(--dot);cursor:pointer}
+.dialog[hidden]{display:none}
+.dialog .who{display:block;font-size:.8em;color:var(--red);margin-bottom:2px}
+.dialog p{margin:0;white-space:pre-wrap;min-height:3.4em}
+.more{position:absolute;right:16px;bottom:8px;animation:blink 1s steps(2) infinite}
+.more[hidden]{display:none}
+@keyframes blink{50%{opacity:0}}
+.choice{position:absolute;right:3%;bottom:calc(100% + 6px);display:flex;flex-direction:column;background:var(--paper);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:6px 6px}
+.choice[hidden]{display:none}
+.choice button{all:unset;cursor:pointer;font:clamp(15px,2vw,20px)/1.4 var(--dot);padding:4px 14px 4px 30px;position:relative;min-height:32px}
+.choice button[aria-selected=true]::before{content:'▶';position:absolute;left:8px}
+.choice button:focus-visible{outline:2px solid var(--red)}
+
+.hud{max-width:960px;margin:20px auto 0;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.help{margin:0;font-size:14px;color:var(--muted)}
+kbd{font:11px/1 var(--px);background:var(--paper);border:2px solid var(--ink);padding:3px 5px}
+
+/* スマホ用パッド */
+.pad{display:none;max-width:960px;margin:16px auto 0;justify-content:space-between;align-items:center;user-select:none;-webkit-user-select:none}
+.dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:2px}
+.pad button{font:16px/1 var(--dot);background:var(--ink);color:var(--cream);border:0;border-radius:6px;touch-action:none}
+.dpad .u{grid-area:1/2}.dpad .l{grid-area:2/1}.dpad .r{grid-area:2/3}.dpad .d{grid-area:3/2}
+.ab{display:flex;gap:16px;align-items:center}
+.ab button{width:60px;height:60px;border-radius:50%;background:var(--red);color:var(--on-red);font:14px/1 var(--px)}
+.ab .b{width:50px;height:50px;background:var(--ink);color:var(--cream)}
+@media (pointer:coarse),(max-width:700px){.pad{display:flex}}
+
+@media (max-width:600px){
+  .dialog{position:static;margin-top:12px;min-height:0}
+  .choice{bottom:auto;top:-8px;transform:translateY(-100%)}
+  .label{padding:1px 4px}
+  .label.sub{display:none}
+  .label .ls{display:inline}.label:has(.ls) .lt{display:none}
+  .help{display:none}
+  .intro{padding-top:20px}
+  .intro h1{margin:10px 0 4px}
+  .lead{font-size:14px}
+  .world{padding-top:12px}
+  .game.zoomed .label.sub{display:block}
+  .hud{justify-content:center}
+}
+
+/* つぎのクエスト */
+.quest-box{background:var(--ink);color:var(--cream);border:4px solid var(--ink);box-shadow:6px 6px 0 #0006;padding:clamp(20px,3vw,32px);display:grid;gap:12px;max-width:900px;margin:0 auto}
+.quest-box .eyebrow{font:12px/1.6 var(--px);color:var(--red);margin:0}
+body[data-pal=gb] .quest-box .eyebrow,body[data-pal=sepia] .quest-box .eyebrow{color:var(--cream)}
+.quest-box h2{font:clamp(18px,3vw,26px)/1.6 var(--px);margin:0}
+.quest-box dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px}
+.quest-box dt{color:var(--red);white-space:nowrap}
+body[data-pal=gb] .quest-box dt,body[data-pal=sepia] .quest-box dt{color:var(--grass)}
+.quest-box dd{margin:0}
+.quest-box .note{font-size:13px;opacity:.8;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+@media (max-width:520px){.quest-box dl{grid-template-columns:1fr}.quest-box dd{margin-bottom:6px}}
+
+/* 一覧 */
+.list h2{font:clamp(15px,2.4vw,20px)/1.6 var(--px);text-align:center;margin:0 0 6px}
+.list .sub{text-align:center;margin:0 0 24px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px;max-width:1000px;margin:0 auto}
+.card{display:flex;flex-direction:column;gap:6px;padding:18px;text-decoration:none;background:var(--paper);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.card:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.card .kind{font:10px/1.6 var(--px);color:var(--blue)}
+.card strong{font-size:19px;font-weight:400}
+.card span:last-child{font-size:14px;color:var(--muted)}
+.facil{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:28px}
+
+/* フッター */
+.foot{background:var(--ink);color:var(--cream);padding:28px max(4vw,16px);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.foot a{color:var(--cream)}
+
+/* エリアページ */
+.banner{text-align:center;background:repeating-linear-gradient(0deg,var(--grass) 0 4px,var(--grass2) 4px 8px);border-bottom:4px solid var(--ink)}
+.banner .kind{font:11px/1.6 var(--px);color:var(--blue);margin:0}
+.banner h1{font:clamp(20px,3.6vw,32px)/1.6 var(--dot);margin:8px 0 4px;text-wrap:balance}
+.banner p{margin:0;color:var(--muted)}
+.back{display:inline-block;margin-top:16px}
+.doc{max-width:760px;margin:0 auto;background:#fff;color:#1d2730;border:3px solid var(--ink);padding:clamp(20px,4vw,40px);font:16px/1.85 var(--plain)}
+.doc h2{font:20px/1.5 var(--dot);margin:32px 0 10px;padding-bottom:4px;border-bottom:3px solid var(--ink)}
+.doc h2:first-child{margin-top:0}
+.doc table{border-collapse:collapse;width:100%}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #d5dbd0}
+.doc th{white-space:nowrap;width:7em;color:#3a4a3a}
+.doc ol,.doc ul{padding-left:1.4em}
+.pending{background:#fff7e0;border:2px dashed #b48a2a;padding:12px 16px;font-size:14px;margin:16px 0}
+.other{max-width:760px;margin:28px auto 0;text-align:center}
+.other h2{font:14px/1.6 var(--px);margin:0 0 14px}
+.other .row{justify-content:center}
+
+@media (prefers-reduced-motion:reduce){.more{animation:none}.btn,.card{transition:none}}

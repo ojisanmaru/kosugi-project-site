@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>濃すぎプロジェクト｜濃すぎタウン</title>
+<meta name="description" content="ポケモンカードをきっかけにした、武蔵小杉の地域交流会「濃すぎプロジェクト」の公式サイト。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html">濃すぎプロジェクト</a>
+  <nav aria-label="メインメニュー">
+    <a class="btn" href="koryukai.html#next">次の開催</a>
+    <a class="btn" href="https://note.com/kosugiproject">お知らせ（note）</a>
+    <a class="btn" href="rules.html">決まり</a>
+    <a class="btn btn-red" href="https://kosugi-project-home.marco174cm.chatgpt.site/apply">申し込む</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro band">
+    <p class="tag">中原区 武蔵小杉</p>
+    <h1>この街に、あったらいいな</h1>
+    <p class="lead">ポケモンカードをきっかけに、世代をこえて人と人がつながる地域コミュニティを育てています。遊ぶ、学ぶ、競う。好きな入り口から参加できます。</p>
+  </section>
+
+  <section class="world band" aria-label="濃すぎタウンのマップ">
+    <div class="stage">
+      <div class="game" id="game" tabindex="0" aria-label="濃すぎタウンのマップ。矢印キーで歩き、ZキーかEnterキーで話します。">
+        <canvas id="screen" width="480" height="320" aria-hidden="true"></canvas>
+        <div class="labels" id="labels"></div>
+      </div>
+      <div class="dialog" id="dialog" hidden aria-live="polite">
+        <span class="who" id="dlgWho"></span>
+        <p id="dlgText"></p>
+        <span class="more" id="dlgMore" aria-hidden="true">▼</span>
+        <div class="choice" id="choice" role="listbox" aria-label="選ぶ" hidden>
+          <button type="button" role="option" data-v="yes" aria-selected="true">はい</button>
+          <button type="button" role="option" data-v="no" aria-selected="false">いいえ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pad" id="pad" aria-hidden="true">
+      <div class="dpad">
+        <button type="button" class="u" data-dir="up" tabindex="-1">▲</button>
+        <button type="button" class="l" data-dir="left" tabindex="-1">◀</button>
+        <button type="button" class="r" data-dir="right" tabindex="-1">▶</button>
+        <button type="button" class="d" data-dir="down" tabindex="-1">▼</button>
+      </div>
+      <div class="ab">
+        <button type="button" class="b" data-btn="b" tabindex="-1">B</button>
+        <button type="button" class="a" data-btn="a" tabindex="-1">A</button>
+      </div>
+    </div>
+
+    <div class="hud">
+      <p class="help"><kbd>←↑↓→</kbd> で歩く ／ <kbd>Z</kbd>・<kbd>Enter</kbd> で話す・調べる ／ 建物の名前をクリックしても行けます</p>
+      <div class="row" style="margin:0"><button type="button" class="btn" id="zoomBtn">全体を見る</button><button type="button" class="btn" id="palBtn">色：本編</button></div>
+    </div>
+  </section>
+
+  <section class="band" id="next" aria-labelledby="nextTitle">
+    <div class="quest-box">
+      <p class="eyebrow">▣ 次のクエスト</p>
+      <h2 id="nextTitle"><span id="nextWhen">12月6日（日）13:00〜16:00</span></h2>
+      <dl>
+        <dt>内容</dt><dd>濃すぎ交流会（ポケカ交流会）。初心者も経験者も、子どもも大人も歓迎。</dd>
+        <dt>場所</dt><dd>かわさき市民活動センター 会議室（川崎市中原区新丸子東3-1100-12）</dd>
+        <dt>参加費</dt><dd>小学生以下 無料 ／ 高校生以下 100円 ／ 大人 200円</dd>
+        <dt>持ち物</dt><dd>デッキ（60枚・スタンダード）、ダメカン、コイン。貸出デッキもあります。</dd>
+      </dl>
+      <p class="note">2026年12月5日時点の情報です。変更や満席になる場合があります。最新の受付状況は申し込みフォームで確認してください。</p>
+      <div class="row">
+        <a class="btn btn-red" href="https://kosugi-project-home.marco174cm.chatgpt.site/apply">申し込む ▶</a>
+        <a class="btn" href="koryukai.html#next">詳しく見る</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band list" aria-labelledby="listTitle">
+    <h2 id="listTitle">地図を使わずに探す</h2>
+    <p class="sub">どこから入っても、全部つながっています。</p>
+    <div class="cards">
+      <a class="card" href="nazotoki.html"><span class="kind">FOREST</span><strong>謎解きの森</strong><span>謎解き企画</span></a>
+      <a class="card" href="koryukai.html"><span class="kind">VILLAGE</span><strong>交流の村</strong><span>濃すぎ交流会</span></a>
+      <a class="card" href="dojo.html"><span class="kind">DOJO</span><strong>３ステップ親子ポケカティーチングの道場</strong><span>こども文化センター共同企画</span></a>
+      <a class="card" href="taikai.html"><span class="kind">CASTLE</span><strong>大会の城</strong><span>大会</span></a>
+    </div>
+    <div class="facil">
+      <a class="btn" href="https://note.com/kosugiproject">お知らせ・活動の記録（note）</a>
+      <a class="btn" href="rules.html">参加規約・会則・収支報告</a>
+      <a class="btn" href="https://x.com/kosugiproject">公式X @kosugiproject</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 濃すぎプロジェクト（武蔵小杉のポケカ交流会・非営利）</span>
+    <nav aria-label="フッター">
+      <a href="rules.html">決まり</a>
+      <a href="https://note.com/kosugiproject">note</a>
+      <a href="https://x.com/kosugiproject">X</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/game.js"></script>
+</body>
+</html>
