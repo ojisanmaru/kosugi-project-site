@@ -57,7 +57,7 @@ signs.forEach(s => set(s.x, s.y, 's'));
 /* 行き先 */
 const nextWhen = () => (document.getElementById('nextWhen')?.textContent || '').trim();
 const DEST = {
-  hall:   {name:'濃すぎタウン 役場', url:'koryukai.html#next', lines:() => ['濃すぎタウン 役場','次の交流会は\n' + nextWhen() + ' だよ。','開催情報を見ますか？']},
+  hall:   {name:'濃すぎタウン 役場', url:'koryukai.html#next', lines:() => ['濃すぎタウン 役場','次の交流会は ' + nextWhen() + '。\n第1部 9:30〜、第2部 13:00〜だよ。','開催情報を見ますか？']},
   news:   {name:'お知らせの家', url:'https://note.com/kosugiproject', ext:true, lines:() => ['お知らせの家','活動の記録やお知らせは\nnoteにまとめているよ。','noteを開きますか？']},
   rules:  {name:'決まりの家', url:'rules.html', lines:() => ['決まりの家','参加規約・会則・収支報告が\n置いてある。','読みますか？']},
   forest: {name:'謎解きの森', url:'nazotoki.html', lines:() => ['謎解きの森','うっそうとした森の奥から\n何か聞こえる…','入りますか？']},
